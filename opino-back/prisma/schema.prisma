@@ -1,0 +1,111 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Admin (1 seul compte pour le MVP)
+model Admin {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String   // hashé avec bcrypt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Sondage
+model Survey {
+  id                    String     @id @default(uuid())
+  title                 String
+  description           String?
+  category              String?
+  status                SurveyStatus @default(ACTIVE)
+  showResultsPublicly   Boolean    @default(false)
+  expiresAt             DateTime?
+  createdAt             DateTime   @default(now())
+  updatedAt             DateTime   @updatedAt
+
+  questions             Question[]
+  responses             Response[]
+
+  @@index([status])
+}
+
+enum SurveyStatus {
+  ACTIVE
+  CLOSED
+  ARCHIVED
+}
+
+// Question
+model Question {
+  id        String       @id @default(uuid())
+  surveyId  String
+  survey    Survey       @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+
+  text      String
+  type      QuestionType
+  options   String[]     // JSON array pour les choix multiples
+  order     Int          // ordre d'affichage
+
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  answers   Answer[]
+
+  @@index([surveyId])
+}
+
+enum QuestionType {
+  YES_NO
+  SINGLE_CHOICE
+  MULTIPLE_CHOICE
+  SCALE_1_5
+}
+
+// Réponse (une par utilisateur anonyme par sondage)
+model Response {
+  id                String   @id @default(uuid())
+  surveyId          String
+  survey            Survey   @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+
+  fingerprintHash   String   // hash du fingerprint
+  submittedAt       DateTime @default(now())
+
+  answers           Answer[]
+
+  @@index([surveyId])
+  @@index([fingerprintHash])
+}
+
+// Réponse à une question
+model Answer {
+  id         String   @id @default(uuid())
+  responseId String
+  response   Response @relation(fields: [responseId], references: [id], onDelete: Cascade)
+
+  questionId String
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  value      String[] // array pour supporter choix multiples
+
+  createdAt  DateTime @default(now())
+
+  @@index([questionId])
+  @@index([responseId])
+}
+
+// Anti-fraude
+model AntiFraudRecord {
+  id              String   @id @default(uuid())
+  fingerprintHash String
+  ipHash          String   // IP hashée
+  surveyId        String
+  attemptedAt     DateTime @default(now())
+
+  @@index([fingerprintHash, surveyId])
+  @@index([ipHash, surveyId])
+}
