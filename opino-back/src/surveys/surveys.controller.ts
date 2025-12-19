@@ -36,6 +36,11 @@ export class SurveysController {
     return this.surveysService.findOnePublic(id);
   }
 
+  @Get(':id/results/public')
+  getResultsPublic(@Param('id') id: string) {
+    return this.surveysService.getResultsPublic(id);
+  }
+
   @Get(':id/results')
   @UseGuards(JwtAuthGuard)
   getResults(@Param('id') id: string) {

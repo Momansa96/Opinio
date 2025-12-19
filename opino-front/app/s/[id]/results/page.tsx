@@ -32,7 +32,7 @@ export default function PublicResultsPage() {
 
   const loadResults = async () => {
     try {
-      const response = await surveysAPI.getResults(params.id as string);
+      const response = await surveysAPI.getResultsPublic(params.id as string);
       setResults(response.data);
     } catch (error: any) {
       setError(error.response?.data?.message || 'Résultats non disponibles');

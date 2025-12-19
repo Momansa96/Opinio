@@ -133,6 +133,27 @@ export class SurveysService {
     });
   }
 
+  async getResultsPublic(id: string) {
+    const survey = await this.prisma.survey.findUnique({
+      where: { id },
+      include: {
+        questions: {
+          orderBy: { order: 'asc' },
+        },
+      },
+    });
+
+    if (!survey) {
+      throw new NotFoundException(`Sondage non trouvé`);
+    }
+
+    if (!survey.showResultsPublicly) {
+      throw new BadRequestException('Les résultats de ce sondage ne sont pas publics');
+    }
+
+    return this.getResults(id);
+  }
+
   async getResults(id: string) {
     const survey = await this.findOne(id);
 

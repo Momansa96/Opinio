@@ -31,6 +31,7 @@ export const surveysAPI = {
   getOne: (id: string) => api.get(`/surveys/${id}`),
   getOnePublic: (id: string) => api.get(`/surveys/${id}/public`),
   getResults: (id: string) => api.get(`/surveys/${id}/results`),
+  getResultsPublic: (id: string) => api.get(`/surveys/${id}/results/public`),
   create: (data: any) => api.post('/surveys', data),
   update: (id: string, data: any) => api.patch(`/surveys/${id}`, data),
   delete: (id: string) => api.delete(`/surveys/${id}`),
