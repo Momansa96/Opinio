@@ -13,6 +13,7 @@ import { CircularGauge } from '@/components/ui/circular-gauge';
 import { ProgressBar } from '@/components/ui/progress-bar';
 import { DonutChart } from '@/components/ui/donut-chart';
 import { ShareModal } from '@/components/ui/share-modal';
+import { toast } from 'sonner';
 import {
   ArrowLeft,
   Users,
@@ -439,7 +440,7 @@ export default function AdminSurveyResultsPage() {
               className="cursor-pointer hover:border-primary/50 transition-colors"
               onClick={() => {
                 navigator.clipboard.writeText(surveyUrl);
-                alert('Lien du sondage copié !');
+                toast.success('Lien du sondage copié !');
               }}
             >
               <CardContent className="p-4 flex items-center gap-3">
@@ -456,7 +457,7 @@ export default function AdminSurveyResultsPage() {
               className="cursor-pointer hover:border-primary/50 transition-colors"
               onClick={() => {
                 navigator.clipboard.writeText(publicResultsUrl);
-                alert('Lien des résultats copié !');
+                toast.success('Lien des résultats copié !');
               }}
             >
               <CardContent className="p-4 flex items-center gap-3">

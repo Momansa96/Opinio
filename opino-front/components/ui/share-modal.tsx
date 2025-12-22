@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Copy, Check, MessageCircle, Share2 } from 'lucide-react';
 import { Button } from './button';
+import { toast } from 'sonner';
 
 interface ShareModalProps {
   isOpen: boolean;
@@ -19,9 +20,11 @@ export function ShareModal({ isOpen, onClose, url, title }: ShareModalProps) {
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
+      toast.success('Lien copié !');
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
       console.error('Failed to copy:', err);
+      toast.error('Impossible de copier le lien');
     }
   };
 
