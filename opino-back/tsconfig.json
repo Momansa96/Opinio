@@ -3,6 +3,9 @@
     "module": "commonjs",
     "moduleResolution": "node",
 
+    "declaration": true,
+    "outDir": "./dist",
+    "baseUrl": "./",
     "target": "ES2021",
 
     "emitDecoratorMetadata": true,

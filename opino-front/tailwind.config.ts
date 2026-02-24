@@ -9,6 +9,9 @@ export default {
   ],
   theme: {
   	extend: {
+  		fontFamily: {
+  			sans: ['var(--font-plus-jakarta)', 'system-ui', '-apple-system', 'sans-serif'],
+  		},
   		colors: {
   			primary: {
   				'50': '#f0fdf4',
